@@ -5,6 +5,10 @@ const GH = "https://github.com/johntitor08/";
 
 // Oyunlar: kapaklar images/games/, "play" tarayıcıda oynanan sürüm.
 const GAMES = [
+    { title: "Asfalt Kaçağı", img: "asfalt-kacagi.png", genre: "Aksiyon", engine: "Godot", badge: "Yeni",
+      desc: "Açık dünya sürüş ve polis kovalamacası: beş mahalleli kıyı şehrinde araç çal, polisten kaç, görev al, yarış, drift at, rampalardan uç. Türkçe, ücretsiz; tarayıcıda klavye ve fareyle oynanır.",
+      platforms: ["Windows", "Tarayıcı"],
+      play: "https://johntitor08.github.io/asfalt-kacagi/", itch: ITCH + "asfalt-kacagi", repo: GH + "asfalt-kacagi" },
     { title: "MyCity Online", img: "mycity-online.png", genre: "Simülasyon", engine: "Godot", badge: "Yeni",
       desc: "Arkadaşlarınla aynı şehirde yaşa: 150 arsadan birini al, dükkân ya da otel işlet, okyanusu keşfet. Türkçe, ücretsiz ve çok oyunculu (sürüm 2.5.2).",
       platforms: ["Windows", "Linux", "Android", "Tarayıcı"],
