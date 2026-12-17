@@ -365,19 +365,17 @@ function setupNav() {
 
 // Tanıtım videosu: YouTube oynatıcısı (ve çerezleri) ancak tıklayınca yüklenir
 function setupVideo() {
-    const btn = document.querySelector("#featureVideo .video");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-        const id = btn.dataset.id;
-        const frame = el("iframe", {
-            src: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0",
-            title: "MyCity Online tanıtım videosu",
-            allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
-            allowfullscreen: "",
-        });
-        const box = el("div", { class: "video" }, [frame]);
-        btn.replaceWith(box);
-    }, { once: true });
+    for (const btn of document.querySelectorAll("button.video[data-id]")) {
+        btn.addEventListener("click", () => {
+            const frame = el("iframe", {
+                src: "https://www.youtube-nocookie.com/embed/" + btn.dataset.id + "?autoplay=1&rel=0",
+                title: btn.querySelector("img").alt,
+                allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+                allowfullscreen: "",
+            });
+            btn.replaceWith(el("div", { class: "video" }, [frame]));
+        }, { once: true });
+    }
 }
 
 // Duyuru bandı: kapatma tercihi tarayıcıda saklanır (yeni duyuru yeni anahtarla tekrar görünür)
