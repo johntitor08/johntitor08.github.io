@@ -340,6 +340,48 @@ ul {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 
+/* eski projeler: oyunların altında açılır kapanır başlık */
+.old-projects {
+    margin-top: 36px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+.old-projects summary {
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--muted);
+    list-style-position: inside;
+}
+
+.old-projects summary:hover,
+.old-projects[open] summary {
+    color: var(--text);
+}
+
+.old-projects summary i {
+    color: var(--accent);
+    margin: 0 4px 0 6px;
+}
+
+.old-projects summary .muted {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.grid.games.old {
+    margin-top: 20px;
+}
+
+.grid.games.old .card {
+    opacity: 0.85;
+}
+
+.grid.games.old .cover img {
+    filter: saturate(0.6);
+}
+
 /* ---------- kartlar ---------- */
 .card {
     background: var(--card);

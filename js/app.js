@@ -41,7 +41,7 @@ const GAMES = [
       desc: "2D kule savunma oyunu. Tarayıcıda da oynanabilir.",
       platforms: ["Windows", "Tarayıcı"],
       play: ITCH + "tower-defense-2d-webgl", itch: ITCH + "tower-defense-2d", repo: GH + "Tower-Defense-2D-Tutorial" },
-    { title: "Exlipse", img: "exlipse.jpg", genre: "Aksiyon", engine: "Unity",
+    { title: "Exlipse", old: true, img: "exlipse.jpg", genre: "Aksiyon", engine: "Unity",
       desc: "Unity ile yapılmış aksiyon oyunu.",
       platforms: ["Windows"],
       itch: ITCH + "exlipse", repo: GH + "Exlipse" },
@@ -49,11 +49,11 @@ const GAMES = [
       desc: "Unity ile yapılmış strateji oyunu.",
       platforms: ["Windows"],
       itch: ITCH + "street-kings", repo: GH + "Street-Kings" },
-    { title: "2D Breakout Game", img: "2d-breakout-game.png", genre: "Arcade", engine: "JavaScript",
+    { title: "2D Breakout Game", old: true, img: "2d-breakout-game.png", genre: "Arcade", engine: "JavaScript",
       desc: "Klasik tuğla kırma oyunu, doğrudan tarayıcıda.",
       platforms: ["Tarayıcı"],
       play: "https://2-d-breakout-game-theta.vercel.app", itch: ITCH + "2d-breakout-game", repo: GH + "2D-Breakout-Game" },
-    { title: "Jumper Cube", img: "jumper-cube.png", genre: "Platform", engine: "Unity",
+    { title: "Jumper Cube", old: true, img: "jumper-cube.png", genre: "Platform", engine: "Unity",
       desc: "2D platform oyunu. Tarayıcıda da oynanabilir.",
       platforms: ["Windows", "Tarayıcı"],
       play: ITCH + "jumper-cube-webgl", itch: ITCH + "jumper-cube", repo: GH + "Jumper-Cube" },
@@ -108,7 +108,7 @@ let gameFilter = "Tümü";
 function renderGameFilters() {
     const box = $("#gameFilters");
     box.replaceChildren();
-    const opts = ["Tümü", "Tarayıcıda oyna", ...new Set(GAMES.map((g) => g.genre))];
+    const opts = ["Tümü", "Tarayıcıda oyna", ...new Set(GAMES.filter((g) => !g.old).map((g) => g.genre))];
     for (const o of opts) {
         const b = el("button", { class: "chip" + (o === gameFilter ? " active" : ""), type: "button", "aria-pressed": String(o === gameFilter), text: o });
         b.addEventListener("click", () => { gameFilter = o; renderGameFilters(); renderGames(); });
@@ -116,31 +116,36 @@ function renderGameFilters() {
     }
 }
 
+// Eski projeler (old: true) ana listede değil, sayfanın altındaki açılır "Eski projeler" başlığında durur.
 function renderGames() {
     const grid = $("#gameGrid");
     grid.replaceChildren();
-    const list = GAMES.filter((g) => gameFilter === "Tümü" || (gameFilter === "Tarayıcıda oyna" ? !!g.play : g.genre === gameFilter));
-    for (const g of list) {
-        const cover = el("div", { class: "cover" }, [
-            el("img", { src: "images/games/" + g.img, alt: g.title + " kapak görseli", loading: "lazy", width: "315", height: "250" }),
-            g.badge ? el("span", { class: "badge", text: g.badge }) : null,
-        ]);
-        const tags = el("div", { class: "tags" }, [
-            el("span", { class: "tag", text: g.genre }),
-            el("span", { class: "tag", text: g.engine }),
-            ...g.platforms.map((p) => el("span", { class: "tag platform", text: p })),
-        ]);
-        const actions = el("div", { class: "actions" }, [
-            g.play ? linkBtn(g.play, "Tarayıcıda Oyna", "fa-solid fa-play", true) : null,
-            g.steam ? linkBtn(g.steam, "Steam", "fa-brands fa-steam", !g.play) : null,
-            linkBtn(g.itch, "itch.io", "fa-brands fa-itch-io", !g.play && !g.steam),
-            g.repo ? linkBtn(g.repo, "Kaynak", "fa-brands fa-github") : null,
-        ]);
-        grid.append(el("article", { class: "card game" }, [
-            cover,
-            el("div", { class: "card-body" }, [el("h3", { text: g.title }), el("p", { text: g.desc }), tags, actions]),
-        ]));
-    }
+    const list = GAMES.filter((g) => !g.old && (gameFilter === "Tümü" || (gameFilter === "Tarayıcıda oyna" ? !!g.play : g.genre === gameFilter)));
+    for (const g of list) grid.append(gameCard(g));
+    const old = $("#oldGrid");
+    old.replaceChildren(...GAMES.filter((g) => g.old).map(gameCard));
+}
+
+function gameCard(g) {
+    const cover = el("div", { class: "cover" }, [
+        el("img", { src: "images/games/" + g.img, alt: g.title + " kapak görseli", loading: "lazy", width: "315", height: "250" }),
+        g.badge ? el("span", { class: "badge", text: g.badge }) : null,
+    ]);
+    const tags = el("div", { class: "tags" }, [
+        el("span", { class: "tag", text: g.genre }),
+        el("span", { class: "tag", text: g.engine }),
+        ...g.platforms.map((p) => el("span", { class: "tag platform", text: p })),
+    ]);
+    const actions = el("div", { class: "actions" }, [
+        g.play ? linkBtn(g.play, "Tarayıcıda Oyna", "fa-solid fa-play", true) : null,
+        g.steam ? linkBtn(g.steam, "Steam", "fa-brands fa-steam", !g.play) : null,
+        linkBtn(g.itch, "itch.io", "fa-brands fa-itch-io", !g.play && !g.steam),
+        g.repo ? linkBtn(g.repo, "Kaynak", "fa-brands fa-github") : null,
+    ]);
+    return el("article", { class: "card game" }, [
+        cover,
+        el("div", { class: "card-body" }, [el("h3", { text: g.title }), el("p", { text: g.desc }), tags, actions]),
+    ]);
 }
 
 function renderAssets() {
