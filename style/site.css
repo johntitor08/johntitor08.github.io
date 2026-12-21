@@ -483,6 +483,18 @@ ul {
     font-size: 1.5rem;
 }
 
+/* sayfanın öne çıkan oyunu: daha büyük ve çerçeveli */
+.feature-main {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: center;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 18px 50px rgba(250, 204, 21, 0.16);
+}
+
+.feature-main h3 {
+    font-size: 2.1rem;
+}
+
 .video {
     position: relative;
     display: block;
@@ -856,7 +868,8 @@ ul {
     }
 
     .contact,
-    .feature {
+    .feature,
+    .feature-main {
         grid-template-columns: 1fr;
     }
 }
