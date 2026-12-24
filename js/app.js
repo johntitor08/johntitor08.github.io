@@ -6,7 +6,7 @@ const GH = "https://github.com/johntitor08/";
 // Oyunlar: kapaklar images/games/, "play" tarayıcıda oynanan sürüm.
 const GAMES = [
     { title: "Asfalt Kaçağı", img: "asfalt-kacagi.png", genre: "Aksiyon", engine: "Godot", badge: "Yeni",
-      desc: "Online açık dünya: araç çal, polisten kaç, yarış, helikopter uçur, yangın söndür, havaraya bin. Büyük Soygun'u planla ve kasayı boşalt. Adalarda zombiler, bir ejderha ve hazineler var; “Kayıp Defter” hikâyesi on bölüm. Aynı şehir kodunu yazan arkadaşlarınla birlikte sür ve sohbet et. Türkçe, ücretsiz; klavye ve fareyle oynanır.",
+      desc: "Online açık dünya: karakterini tasarla, araç çal, polisten kaç, yumruk dövüşüne gir, giden arabalara tutun, yarış, helikopter uçur, yangın söndür, havaraya bin. Büyük Soygun'u planla ve kasayı boşalt. Adalarda zombiler, bir ejderha ve hazineler var; “Kayıp Defter” hikâyesi on bölüm. Aynı şehir kodunu yazan arkadaşlarınla birlikte sür ve sohbet et. Türkçe, ücretsiz; klavye ve fareyle oynanır.",
       platforms: ["Windows", "Tarayıcı"],
       play: "https://johntitor08.github.io/asfalt-kacagi/", itch: ITCH + "asfalt-kacagi", repo: GH + "asfalt-kacagi" },
     { title: "MyCity Online", img: "mycity-online.png", genre: "Simülasyon", engine: "Godot", badge: "Yeni",
